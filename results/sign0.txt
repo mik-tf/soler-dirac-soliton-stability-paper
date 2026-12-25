@@ -1,0 +1,2 @@
+eps 0  F(5i) in [1.438582e+12, 1.446861e+12]  F(6i) in [-1.820774e+13, -1.811123e+13]
+opposite signs: one zero E=iy with 5<y<6

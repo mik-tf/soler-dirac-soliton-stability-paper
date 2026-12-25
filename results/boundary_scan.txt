@@ -1,0 +1,51 @@
+statement     points  counterexamples  smallest    largest     edge and quantity
+lem.H              1                0  0.0         0.0         H(0) = -N(0)
+lem.H             29                0  0.0028      10.0        sign Q'(omega) = -sign H
+lem.columns       25                0  0.0011      0.021       (a) edges of D_1
+lem.columns        1                0  0.0022      0.0022      (a) q near 1 (a_f -> 0)
+lem.columns       18                0  0.0062      0.02        (a) removed box, down to Re k = -13/32
+lem.columns       25                0  0.0017      0.097       (b) edges of D_1
+lem.columns        1                0  0.0023      0.0023      (b) q near 1 (a_f -> 0)
+lem.columns       18                0  0.039       0.1         (b) removed box, down to Re k = -13/32
+lem.columns       44                0  0.0029      7.4e+3      (c) y^f, y^g independent, least minor
+lem.count        638                0  4.0e-23     1.3e-22     Gamma_1 with Re E = 8 and Im E = T, winding n
+lem.energy         6                0  0.0058      0.29        growing mode: Re Lambda / sup(V^2+eps U^2)
+lem.even          18                0  0.0         0.0         F real on (0, 45/64]
+lem.even           9                0  0.0         8.8e-21     F(-E) = F(E), F(conj E) = conj F(E)
+lem.even         190                0  3.8e-26     3.7e-17     Im F(iy) / |F(iy)|
+lem.even          22                0  0.0054      0.041       |alpha - 1| over its bound
+lem.krawczyk      34                0  0.0091      0.044       certified centre, N within its error
+lem.krawczyk      34                0  4.6e-8      0.013       certified centre, zero within r/2
+lem.krawczyk      96                0  0.36        1.0         equality r0 + delta r = 3r/4, zero within r/2
+lem.nondeg         2                0  0.22        0.22        V, U > 0 on (0, 20], least e^x min(V, U)
+lem.nondeg        31                0  0.83        4.3         least scaled |det DF| on [0, 0.1117]
+lem.order          6                0  0.0         1.3e-23     winding about the growing mode is 1
+lem.roots        130                0  0.0         0.0         Re E or Im E = 0, E = 1, E = 1/eps, eps -> 1
+lem.start          1                0  0.0         0.0         F(5i) > 0 > F(6i) at omega = 1
+lem.tail           3                0  0.096       0.096       |eps| = 0.0, |B| = 0.01: derivative in B
+lem.tail           6                0  0.2         0.22        |eps| = 0.0, |B| = 0.01: distance at X
+lem.tail           3                0  0.74        0.74        |eps| = 0.0, |B| = 0.01: pointwise bound
+lem.tail           3                0  0.42        0.42        |eps| = 0.0, |B| = 0.01: tail integral (3.3)
+lem.tail           6                0  0.2         0.22        |eps| = 0.0, |B| = 0.02: distance at X
+lem.tail           3                0  0.74        0.74        |eps| = 0.0, |B| = 0.02: pointwise bound
+lem.tail          24                0  0.07        0.13        |eps| = 0.1172, |B| = 0.01: derivative in B
+lem.tail          48                0  0.14        0.29        |eps| = 0.1172, |B| = 0.01: distance at X
+lem.tail          24                0  0.74        0.74        |eps| = 0.1172, |B| = 0.01: pointwise bound
+lem.tail          24                0  0.36        0.48        |eps| = 0.1172, |B| = 0.01: tail integral (3.3)
+lem.tail          48                0  0.14        0.29        |eps| = 0.1172, |B| = 0.02: distance at X
+lem.tail          24                0  0.74        0.74        |eps| = 0.1172, |B| = 0.02: pointwise bound
+lem.uniform      360                0  0.039       0.17        (a) boundary of D_1, T = 20, B = 1/100
+lem.uniform      135                0  0.33        0.55        (b) boundary of the k box, B = 1/100
+lem.uniform      252                0  0.0         0.99        (c) removed box inside D_2
+lem.window       110                0  8.4e-24     5.3e-23     boundary of D_2, winding 0 or 1
+lem.zero          19                0  0.0         1.1e-22     order 2 in E, and 4 at the turning point
+lem.zero          19                0  4.4e-43     8.2e-40     |F(0)| relative to max |F|
+prop.count        16                0  0.0         1.0         zeros on (0, iT], n = 1 before and 0 after the turning point
+prop.sign         12                0  0.0         1.0         real zero in (0, 45/64] iff eps > eps_c
+thm.branch        29                0  0.0037      0.01        0.8 <= omega <= 1, 0 < B < 1/100
+thm.branch        29                0  0.14        0.29        V, U > 0 on (0, 20], least e^x min(V, U)
+thm.main           6                0  4.0e-23     1.3e-22     Gamma_1 with Re E = 8 and Im E = T, winding n
+thm.main          16                0  0.0         1.0         zeros on (0, iT], n = 1 before and 0 after the turning point
+thm.turn          29                0  32.0        2.2e+2      H' > 0, least value
+thm.turn          27                0  0.0028      10.0        sign of H off the critical value
+boundary scan: 19 statements, 2654 points, 0 counterexamples

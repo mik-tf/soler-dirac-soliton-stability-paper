@@ -1,0 +1,59 @@
+Residual-Risk Audit Receipt
+Paper: soler-dirac-soliton-stability-paper
+Date: 2026-12-25
+
+1. Outward printing audit (code/print_audit.py)
+  Printing function dec() of soler_cert.c, compiled at -O0 and at -O2, compared with exact fractions:
+  68272 pairs of printed bounds with 1 to 17 digits, 0 not outward.
+  eps_c    certified [0.033039093017578125, 0.033136367797851563]   printed [0.033039, 0.033137]
+  omega_c  certified [0.93585286738384332, 0.93603515444692687]     printed [0.93585, 0.93604]
+  sup(V^2 + eps U^2)  largest transcript bound 18.979                printed 18.979
+  Every printed interval for eps_c and omega_c in the paper and the introduction contains the certified one.
+Result: PASS
+
+2. Paired sabotage controls (code/run_all.sh, stages 3 and 5)
+  Each control is the same command on the same data without the fault.
+
+  no. command              control  mutated run
+  1   profile 5 5          PASS     ABORT krawczyk
+  2   points               PASS     VIOLATION in mpcheck.py
+  3   profile, 34 cells    PASS     ABORT krawczyk
+  4   profile, 34 cells    PASS     ABORT energy
+  5   profile 5 6          PASS     ABORT glue
+  6   profile 0 0          PASS     ABORT charge-sign
+  7   evans 5              PASS     ABORT trivial-zero
+  8   evans 5              PASS     ABORT trivial-zero
+  9   evans 5              PASS     ABORT node-match
+  10  profile 0 0          PASS     ABORT rounding-mode
+  11  sign0                PASS     ABORT sign-change
+  12  evans 5              PASS     ABORT kappa-branch
+  -   altered enclosure    PASS     VIOLATION in mpcheck.py
+  -   wrong turning point  PASS     COUNTEREXAMPLE in boundary_scan.py
+  Faults 3 and 4 were run, each with its control, on every one of the 34 cells.
+Result: PASS
+
+3. Boundary-hypothesis scan (code/boundary_scan.py, full table in results/boundary_scan.txt)
+  The scan is numerical and is not part of the proof.
+
+  statement      scans  points  counterexamples
+  lem.H              2      30                0
+  lem.columns        7     132                0
+  lem.count          1     638                0
+  lem.energy         1       6                0
+  lem.even           4     239                0
+  lem.krawczyk       3     164                0
+  lem.nondeg         2      33                0
+  lem.order          1       6                0
+  lem.roots          1     130                0
+  lem.start          1       1                0
+  lem.tail          12     216                0
+  lem.uniform        3     747                0
+  lem.window         1     110                0
+  lem.zero           2      38                0
+  prop.count         1      16                0
+  prop.sign          1      12                0
+  thm.branch         2      58                0
+  thm.main           2      22                0
+  thm.turn           2      56                0
+  total: 19         49    2654                0
+Result: PASS

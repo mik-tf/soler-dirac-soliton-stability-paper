@@ -1,0 +1,33 @@
+{
+  "title": "Certified Branch, Turning Point, and Spectral Stability of 3D Nonlinear Dirac Solitons (Soler Model)",
+  "version": "1.0",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/mik-tf/soler-dirac-soliton-stability-paper",
+      "relation": "isSupplementedBy",
+      "scheme": "url"
+    }
+  ],
+  "description": "<p>We study the solitary waves of the nonlinear Dirac equation with cubic scalar self-interaction (the Soler model) in three space dimensions, with mass m = 1. For all frequencies omega in [0.8, 1), we prove with computer assistance that there is a real-analytic branch of positive solitary waves of the standard spin-1/2 form, nondegenerate in the radial class, and that its charge Q(omega) has exactly one critical point omega_c, a nondegenerate minimum, with omega_c in [0.93585, 0.93604]. We then count the unstable eigenvalues of the linearization in the radial sector (perturbations of the same angular form with arbitrary complex radial functions) in the strip |Im lambda| &lt;= 8(1 - omega). For omega in (omega_c, 1) there is exactly one eigenvalue with positive real part, which is real and algebraically simple; for omega in [0.8, omega_c] there is none. The proof combines analytic tail and Evans-function estimates with a self-contained zero-libm C99 interval-arithmetic certificate and an independent 50-digit mpmath cross-check.</p>",
+  "creators": [
+    {
+      "name": "Perreault, Michaël",
+      "orcid": "0009-0003-0017-7658",
+      "affiliation": "Independent researcher"
+    }
+  ],
+  "license": "cc-by-4.0",
+  "keywords": [
+    "Nonlinear Dirac equation",
+    "Soler model",
+    "solitary waves",
+    "spectral stability",
+    "Vakhitov-Kolokolov criterion",
+    "Evans function",
+    "computer-assisted proof",
+    "interval arithmetic"
+  ],
+  "language": "eng"
+}

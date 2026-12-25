@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Certified Branch, Turning Point, and Spectral Stability of 3D Nonlinear Dirac Solitons (Soler Model)"
+type: article
+authors:
+  - family-names: Perreault
+    given-names: Michaël
+    orcid: "https://orcid.org/0009-0003-0017-7658"
+    affiliation: Independent researcher
+date-released: 2026-12-25
+version: "1.0"
+repository-code: "https://github.com/mik-tf/soler-dirac-soliton-stability-paper"
+license: CC-BY-4.0
+keywords:
+  - Nonlinear Dirac equation
+  - Soler model
+  - solitary waves
+  - spectral stability
+  - Vakhitov-Kolokolov criterion
+  - Evans function
+  - computer-assisted proof
+  - interval arithmetic
