@@ -2,7 +2,9 @@
 
 Michaël Perreault (ORCID 0009-0003-0017-7658), Independent researcher
 
-Version 1.0, 2026-12-25. (DOI to be added)
+Version 1.0.1, 2026-12-26. (DOI: [10.5281/zenodo.25643727](https://doi.org/10.5281/zenodo.25643727))
+
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25643727.svg)](https://doi.org/10.5281/zenodo.25643727)
 
 We prove with computer assistance that the 3D cubic Soler model (mass `m = 1`) has a real-analytic, radially nondegenerate branch of positive spin-1/2 solitary waves for all frequencies `omega` in `[0.8, 1)`, that its charge `Q(omega)` has a unique nondegenerate minimum at `omega_c` in `[0.93585, 0.93604]`, and that in the radial sector within `|Im lambda| <= 8(1 - omega)` there is exactly one unstable eigenvalue (real and simple) for `omega > omega_c` and none for `omega <= omega_c`.
 

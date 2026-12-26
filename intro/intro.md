@@ -2,7 +2,7 @@
 title: "Certified Branch, Turning Point, and Spectral Stability of 3D Nonlinear Dirac Solitons (Soler Model): An Introduction"
 author: "Michaël Perreault"
 description: "A plain-language companion introduction to Certified Branch, Turning Point, and Spectral Stability of 3D Nonlinear Dirac Solitons (Soler Model)."
-date: "2026-12-25"
+date: "2026-12-26"
 format: "article"
 toc: false
 mainfont: "Latin Modern Roman"
@@ -27,7 +27,7 @@ Michaël Perreault, ORCID 0009-0003-0017-7658, Independent researcher.
 
 **Keywords.** Nonlinear Dirac equation, Soler model, solitary waves, stability, computer-assisted proof.
 
-*Version 1.0, 2026-12-25. This text is licensed under CC BY 4.0.*
+*Version 1.0.1, 2026-12-26. DOI: [10.5281/zenodo.25643727](https://doi.org/10.5281/zenodo.25643727). This text is licensed under CC BY 4.0.*
 
 # A wave that holds itself together {#sec.wave}
 

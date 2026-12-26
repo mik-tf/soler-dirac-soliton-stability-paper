@@ -2,7 +2,7 @@
 title: "Certified Branch, Turning Point, and Spectral Stability of 3D Nonlinear Dirac Solitons (Soler Model)"
 author: "Michaël Perreault"
 description: "A computer-assisted proof of a real-analytic branch of solitary waves of the cubic Soler model in three dimensions for frequencies from 0.8 m to m, of the unique turning point of its charge, and of the exact radial spectral count on both sides of it."
-date: "2026-12-25"
+date: "2026-12-26"
 format: "article"
 toc: false
 mainfont: "Latin Modern Roman"
@@ -33,7 +33,7 @@ Michaël Perreault, ORCID 0009-0003-0017-7658, Independent researcher.
 
 **Keywords.** Nonlinear Dirac equation, Soler model, solitary waves, spectral stability, Vakhitov-Kolokolov criterion, Evans function, computer-assisted proof, interval arithmetic.
 
-*Version 1.0, 2026-12-25. CC BY 4.0.*
+*Version 1.0.1, 2026-12-26. DOI: [10.5281/zenodo.25643727](https://doi.org/10.5281/zenodo.25643727). CC BY 4.0.*
 
 # Introduction {#sec.intro}
 
@@ -670,7 +670,7 @@ The proof rests on the reality of $F_\infty$ on the imaginary $E$ axis and on th
 
 # Code and data {#sec.code}
 
-The directory `code` contains the certificate `soler_cert.c` with its headers `tm.h`, `prop.h` and `cells.h`, the independent check `mpcheck.py`, the scan `boundary_scan.py` of the hypotheses, the script `print_audit.py` that checks the rounding of the printed bounds, and the script `check_counts.py` that reads the transcripts and assembles the counts of the table in Section \ref{sec.cert}. The figures are drawn by `make_figures.py`, which uses ordinary floating-point arithmetic and takes no part in the proof. The command `sh code/run_all.sh` compiles and runs everything, including the planted faults, and compares the output with the transcripts in `results`. The SHA-256 values of the transcripts are in `results/SHA256SUMS`. The code and data are archived at https://github.com/mik-tf/soler-dirac-soliton-stability-paper; the archived DOI is added in version 1.0.1.
+The directory `code` contains the certificate `soler_cert.c` with its headers `tm.h`, `prop.h` and `cells.h`, the independent check `mpcheck.py`, the scan `boundary_scan.py` of the hypotheses, the script `print_audit.py` that checks the rounding of the printed bounds, and the script `check_counts.py` that reads the transcripts and assembles the counts of the table in Section \ref{sec.cert}. The figures are drawn by `make_figures.py`, which uses ordinary floating-point arithmetic and takes no part in the proof. The command `sh code/run_all.sh` compiles and runs everything, including the planted faults, and compares the output with the transcripts in `results`. The SHA-256 values of the transcripts are in `results/SHA256SUMS`. The code and data are archived at https://github.com/mik-tf/soler-dirac-soliton-stability-paper (DOI: 10.5281/zenodo.25643727).
 
 # Acknowledgements {#sec.ack .unnumbered}
 
