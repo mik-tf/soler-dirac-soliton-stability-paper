@@ -2,7 +2,7 @@
 
 Michaël Perreault (ORCID 0009-0003-0017-7658), Independent researcher
 
-Version 1.0.1, 2026-12-26. (DOI: [10.5281/zenodo.25643727](https://doi.org/10.5281/zenodo.25643727))
+Version 1.1, 2026-12-26. (DOI: [10.5281/zenodo.25643727](https://doi.org/10.5281/zenodo.25643727))
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25643727.svg)](https://doi.org/10.5281/zenodo.25643727)
 
@@ -21,8 +21,14 @@ We prove with computer assistance that the 3D cubic Soler model (mass `m = 1`) h
 - `intro/`: a plain-language companion introduction (`intro.md`, `intro.pdf`).
 - `figures/`: the manuscript figures (`charge`, `growth`).
 - `code/`: C99 interval certifier (`soler_cert.c`, `tm.h`, `prop.h`, `cells.h`), verification scripts (`run_all.sh`, `replay.sh`, `mpcheck.py`, `boundary_scan.py`, `print_audit.py`, `check_counts.py`, `make_figures.py`), and `replay_record.txt`.
-- `results/`: archived certificate transcripts (`profile.txt`, `evans.txt`, `points.txt`, `sign0.txt`, `mpcheck.txt`, `boundary_scan.txt`, `residual_risk_audit_2026-12-25.txt`) and `SHA256SUMS`.
+- `results/`: archived certificate transcripts (`profile.txt`, `evans.txt`, `points.txt`, `sign0.txt`, `mpcheck.txt`, `boundary_scan.txt`, `residual_risk_audit_2026-12-25.txt`, `ubsan_audit_2026-12-26.txt`) and `SHA256SUMS`.
 - `PROVENANCE.md`: timeline and authorship record.
+
+### Version 1.1 notes (2026-12-26)
+
+- Replaced a flattened 2D array index in `code/prop.h` (`tacc`) with explicit nested indexing (`H[q][i+p][j]`, `N[q][i+p][j]`), preserving exact arithmetic while eliminating C99 array-bounds undefined behavior.
+- Added exact hex float output `[%a]` of `worst` `(2 rad/|F|)^2` in `results/evans.txt`, clarified `Re F` / `F/alpha` sign wording in `results/sign0.txt`, and tightened the x87 mnemonic regex in `code/replay.sh`.
+- Re-verified `-O0 == -O2` byte identity, zero FMA / hwsqrt / x87 / libm, UBSan (`-fsanitize=undefined -fno-sanitize-recover=all`), 12 planted-fault controls, 50-digit `mpmath`, 2,654-point boundary scan, and outward printing audit.
 
 ## Verification
 

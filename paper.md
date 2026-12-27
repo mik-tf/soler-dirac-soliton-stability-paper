@@ -33,7 +33,7 @@ Michaël Perreault, ORCID 0009-0003-0017-7658, Independent researcher.
 
 **Keywords.** Nonlinear Dirac equation, Soler model, solitary waves, spectral stability, Vakhitov-Kolokolov criterion, Evans function, computer-assisted proof, interval arithmetic.
 
-*Version 1.0.1, 2026-12-26. DOI: [10.5281/zenodo.25643727](https://doi.org/10.5281/zenodo.25643727). CC BY 4.0.*
+*Version 1.1, 2026-12-26. DOI: [10.5281/zenodo.25643727](https://doi.org/10.5281/zenodo.25643727). CC BY 4.0.*
 
 # Introduction {#sec.intro}
 
@@ -660,7 +660,7 @@ A separate program, written in Python with the library mpmath and $50$ digits, c
 
 A second numerical test, `boundary_scan.py`, looks for counterexamples at the edges of the hypotheses. It takes each theorem, proposition and lemma at points on or next to the limits of its assumptions: $\varepsilon=0$ and $\varepsilon$ near $0$, both sides of $\varepsilon_c$, $\varepsilon=\frac{2472}{65536}$, $\varepsilon=\frac19$, the ends of the cells, the lines $\mathrm{Re}\,E=8$ and $\mathrm{Im}\,E=T$, the largest $|B|$ and $|\varepsilon|$ allowed in Lemma \ref{lem.tail}, and equality in (3.4). It evaluates $2654$ cases and finds no counterexample. The table of cases is in `results/boundary_scan.txt`.
 
-A further interval run at $\varepsilon=0$ shows that $F(5i)$ and $F(6i)$ have opposite signs, in agreement with Lemma \ref{lem.start}.
+A further interval run at $\varepsilon=0$ shows that $\mathrm{Re}\,F(5i)>0$ and $\mathrm{Re}\,F(6i)<0$, so $F_\infty=F/\alpha$ has opposite signs there (since $F_\infty$ is real on the imaginary axis and $\mathrm{Re}\,\alpha>0$), in agreement with Lemma \ref{lem.start}.
 
 # Concluding remarks {#sec.concluding}
 

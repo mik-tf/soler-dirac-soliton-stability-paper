@@ -1,0 +1,34 @@
+UBSan Audit Receipt (v1.1)
+Paper: soler-dirac-soliton-stability-paper
+Date: 2026-12-26
+Host: mpserver8 (Linux 6.8.0-155-generic x86_64)
+Compiler: gcc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0
+
+1. Fix verified
+  code/prop.h (tacc): replaced flattened subarray pointer indexing
+  H[q][i][j] / N[q][i][j] across L = (S1 - i) * S2 with explicit nested
+  loops H[q][i + p][j] and N[q][i + p][j] for 0 <= p < S1 - i, 0 <= j < S2.
+  Arithmetic is identical; profile.txt and points.txt SHA-256 hashes are
+  unchanged from v1.0.
+
+2. UndefinedBehaviorSanitizer runs (-fsanitize=undefined -fno-sanitize-recover=all)
+  -O2 (ub2):
+    profile:  PASS (0 UB errors), byte-identical to results/profile.txt (ddb621aec7c3f43417492d462fc4e72ea73755f184c644a7272dc5cb61d9b551)
+    points:   PASS (0 UB errors), byte-identical to results/points.txt  (592eda77f9ada1cceb31fb29c20cdb03f81fc96e0c77815ac800785be6af8ac9)
+    sign0:    PASS (0 UB errors), byte-identical to results/sign0.txt   (d9326a675e46371aa27e3467d8785851643333adcbff15a99d943cff960dbba7)
+    evans 0..33 (all 34 cells, 68 contours):
+              PASS (0 UB errors), byte-identical to results/evans.txt   (a550891cdbf508cefcfeb33cddc23e188e6277ffde2a2d440081c040e8e29e09)
+  -O0 (ub0):
+    profile:  PASS (0 UB errors), byte-identical to results/profile.txt (ddb621aec7c3f43417492d462fc4e72ea73755f184c644a7272dc5cb61d9b551)
+    points:   PASS (0 UB errors), byte-identical to results/points.txt  (592eda77f9ada1cceb31fb29c20cdb03f81fc96e0c77815ac800785be6af8ac9)
+    sign0:    PASS (0 UB errors), byte-identical to results/sign0.txt   (d9326a675e46371aa27e3467d8785851643333adcbff15a99d943cff960dbba7)
+
+3. -O0 == -O2 non-UBSan replay and auxiliary checks
+  profile, evans, sign0, points: -O0 == -O2 byte-identical; fma 0 hwsqrt 0 x87 0 libm 0
+  check_counts.py: 34 cells, 68 contours, COUNTS OK
+  mpcheck.py: 60 values, 0 violations
+  boundary_scan.py: 19 statements, 2654 points, 0 counterexamples
+  print_audit.py: PRINT AUDIT OK
+  planted faults: 12 paired sabotage controls + tampered enclosure + wrong turning point PASS
+
+Result: PASS (0 UBSan runtime errors)

@@ -9,7 +9,7 @@ for O in 2 0; do
   gcc $F -O$O -o "$D/soler_O$O" soler_cert.c
   objdump -d --no-show-raw-insn "$D/soler_O$O" > "$D/dis_O$O"
   c() { grep -cE "$1" "$D/dis_O$O" || true; }
-  echo "soler O$O: fma $(c 'vfn?m(add|sub)') hwsqrt $(c 'v?sqrt[sp][sd]') x87 $(c '[[:space:]]f(ld|st|add|mul|sub|div|ild|ist|sqrt|xch)') libm $(ldd "$D/soler_O$O" | grep -c libm || true)"
+  echo "soler O$O: fma $(c 'vfn?m(add|sub)') hwsqrt $(c 'v?sqrt[sp][sd]') x87 $(c ':[[:space:]]+f(ld|st|add|mul|sub|div|ild|ist|sqrt|xch)([[:space:]]|$)') libm $(ldd "$D/soler_O$O" | grep -c libm || true)"
 done
 export D
 # One queue for both levels, slow -O0 jobs first, so that no process waits between the passes.

@@ -259,7 +259,7 @@ static void run_path(int n,PT*o,int window,int f,int l,int want,const char*name)
     for(int k=0;k+2<n;k++) node_match(&Fs[k],&Fs[k+1]);
     int r=0; /* path 1 runs anticlockwise, path 2 clockwise in the kappa plane */
     r=slice(n-1,-.75,.75,0,window?-1:1,want,&worst,&pc); GATE(r,"winding-zero-free");
-    printf("cell eps %s +- %s  %s: %d zero%s  (contour cells %d, slices %d, worst (2 rad/|F|)^2 %s)\n",EXACT(ec),EXACT(.75*eh),name,want,want==1?"":"s",n-1,pc,dec(worst,4,1,'g')); } }
+    printf("cell eps %s +- %s  %s: %d zero%s  (contour cells %d, slices %d, worst (2 rad/|F|)^2 %s [%a])\n",EXACT(ec),EXACT(.75*eh),name,want,want==1?"":"s",n-1,pc,dec(worst,4,1,'g'),worst); } }
 
 /* enclosure of the model F at sigma1=s, sigma2=0 */
 static I at(const C2*F,int q,D s){ I v=pt(0); for(int i=S1-1;i>=0;i--) v=add(mul(v,pt(s)),pt(F->a[q][i][0])); return add(v,ball(0,F->r)); }
@@ -268,8 +268,8 @@ static void fval(D x,D y,D s,I*re,I*im){ static EV e; memset(&e,0,sizeof e); cur
 static void trivial(void){ for(int t=-3;t<=3;t+=3){ I a,b; fval(0,0,.25*t,&a,&b); cur="E=0"; GATE(a.n>=0&&a.h>=0&&b.n>=0&&b.h>=0,"trivial-zero"); } }
 static void sign0(void){ I a,b,q; setcell(0,&ec,&eh); cur="sign0"; solve(0,0); GATE(ec==.75*eh,"sign-origin");
   fval(0,5,-.75,&a,&q); fval(0,6,-.75,&b,&q); if(sab==11) b=neg(b);
-  printf("eps 0  F(5i) in [%s, %s]  F(6i) in [%s, %s]\n",dec(-a.n,7,0,'e'),dec(a.h,7,1,'e'),dec(-b.n,7,0,'e'),dec(b.h,7,1,'e'));
-  GATE((a.h<0&&b.n<0)||(a.n<0&&b.h<0),"sign-change"); printf("opposite signs: one zero E=iy with 5<y<6\n"); }
+  printf("eps 0  Re F(5i) in [%s, %s]  Re F(6i) in [%s, %s]\n",dec(-a.n,7,0,'e'),dec(a.h,7,1,'e'),dec(-b.n,7,0,'e'),dec(b.h,7,1,'e'));
+  GATE((a.h<0&&b.n<0)||(a.n<0&&b.h<0),"sign-change"); printf("opposite signs of Re F (so F/alpha, since F/alpha is real and Re alpha > 0): one zero E=iy with 5<y<6\n"); }
 static void points(void){ static const int cs[]={0,9,13,22,33}; static const D sg[]={-.75,.5,0,-.5,.25},E[][2]={{0,3},{.5,.5},{2,0},{8,4}};
   for(int i=0;i<5;i++){ setcell(cs[i],&ec,&eh); cur="points"; solve(cs[i],0); D s=sg[i],e=ec+eh*s; GATE(e-ec==eh*s,"dyadic");
     I a=pol(so.A,0,pt(s)),b=pol(so.B,0,pt(s)),n=pol(so.p,0,pt(s)),H,d; a=add(a,ball(0,so.rA)); b=add(b,ball(0,so.rB)); n=add(n,ball(0,so.eta)); Hfun(&so,s,s,&H,&d);

@@ -138,7 +138,7 @@ static D l1suf(D y[2][S1][S2],D*suf){ suf[S1]=0; for(int p=S1-1;p>=0;p--){ D s=s
 static D tacc(const T*K,D y[][2][S1][S2],D suf[][S1+1],int m,int sg,D H[2][S1][S2],D N[2][S1][S2]){ D r=0;
   for(int k=0;k<=m;k++) for(int i=0;i<S1;i++){ D x=K->c[k][i]; if(x==0) continue; if(sg<0) x=-x; D n=-x; D (*z)[S1][S2]=y[m-k];
     if(i) r+=ab(x)*suf[m-k][S1-i];
-    for(int q=0;q<2;q++){ const D*a=z[q][0]; D*hh=H[q][i],*nn=N[q][i]; int L=(S1-i)*S2; for(int j=0;j<L;j++){ hh[j]+=x*a[j]; nn[j]+=n*a[j]; } } }
+    for(int q=0;q<2;q++) for(int p=0;p<S1-i;p++) for(int j=0;j<S2;j++){ H[q][i+p][j]+=x*z[q][p][j]; N[q][i+p][j]+=n*z[q][p][j]; } }
   return r; }
 /* bound of the orders above M in s, and of the remainder of K */
 static D thigh(const T*K,D suf[][S1+1]){ D r=0,tot=0,kn[M+1],acc=0; int k;
